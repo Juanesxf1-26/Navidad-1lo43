@@ -82,7 +82,7 @@ box-shadow:0 20px 60px rgba(0,0,0,.6);border:3px double var(--oro);animation:sub
 <main>
   <p class="script" style="font-size:2rem">Para ti, mi amor</p>
   <h1 class="script">Nuestro calendario de Navidad</h1>
-  <p class="sub">Cada día se abre una sorpresa. Sin hacer trampa, ¿eh? 😉</p>
+  <p class="sub">Cada día se abre una sorpresa. Sin hacer trampa😉</p>
   <div id="cuenta"></div>
   <div class="grid" id="grid"></div>
 </main>
@@ -100,20 +100,12 @@ box-shadow:0 20px 60px rgba(0,0,0,.6);border:3px double var(--oro);animation:sub
       <div id="qr"></div>
       <a class="enlace" id="c-link" target="_blank" rel="noopener">Abrir sorpresa</a>
     </div>
-    <button class="btn cerrar" id="cerrar">Cerrar con amor</button>
+    <button class="btn cerrar" id="cerrar">Cerrar</button>
   </div>
 </div>
 
 <script>
-/* ============================================================
-   ✏️  AQUÍ EDITAS TODO TU CONTENIDO  ✏️
-   Por cada día:
-   - tipo:   qué regalo es (se muestra debajo del título)
-   - texto:  tu carta (puedes escribir varios párrafos con Enter)
-   - link:   enlace para el QR (Drive, YouTube, Spotify...). Si lo dejas "", no sale QR.
-   - qrImg:  (opcional) nombre de una imagen QR propia, ej: "qr19.png". Si la pones, se usa en vez de link.
-   - ayuda:  frase corta que acompaña el QR
-   ============================================================ */
+
 const ANIO = 2026;
 const DIAS = [
  {dia:19, titulo:"Día 1: Nuestros recuerdos", tipo:"Regalo: mis fotos favoritas 📸",
@@ -143,7 +135,7 @@ const DIAS = [
   img:"dia24.jpg",
   link:"", qrImg:"", ayuda:""},
  {dia:25, titulo:"Feliz Navidad, mi amor", tipo:"La carta especial 💌",
-  texto:"Llegamos al último día corazón,\nOcho intentos de abrazarte a la distancia\nOcho maneras de las infinitas que hay de recordarte\nque incluso cuando no puedo estar a tu lado,\nsiempre encuentro una forma de acercarme a ti.\n\nEsta Navidad, mi presencia no te puedo regalar,\nni tomar tu mano al caminar\nni mirarte a los ojos para desearte feliz Navidad.\nPero quise regalarte algo que pudiera acompañarte\nincluso en los días en los que más me hicieras falta.\n\nY es que si algo he aprendido de quererte, es que la distancia puede separar dos lugares,\npero no nos aleja de aquello que sentimos.\n\nOjalá pudiera guardar cada estrella de diciembre\ny encenderlas para ti cuando tengas una noche oscura.\nOjalá pudiera alargar cada abrazo, cada beso\ny quedarme solo un rato más en cada despedida.\n\nPero en lo que llega ese momento de nuestro encuentro,\nme quedo con la ilusión de todo lo que el tiempo nos aguarda,\ny los recuerdos que aún no sabemos que vamos a crear.\n\nSi pudiera pedir algo esta noche,\nsería seguir encontrándote en mis días,\nseguir aprendiendo a quererte\ny tener la oportunidad de elegirte una y otra vez.\n\nGracias por ser parte de mi vida,\npor existir en esa incomparable manera tan tuya\ny por hacer que incluso los días más comunes tengan un brillo especial.\n\nFeliz Navidad mi Corazón.\n\nCon mucho amor guardo un beso, un abrazo y tu regalo de Navidad para cuando nos volvamos a encontrar.\n\nTe amo,\nJuanes 💗",
+  texto:"Llegamos al último día corazón,\nSiete intentos de abrazarte a la distancia\nSiete maneras de las infinitas que hay de recordarte\nque incluso cuando no puedo estar a tu lado,\nsiempre encuentro una forma de acercarme a ti.\n\nEsta Navidad, mi presencia no te puedo regalar,\nni tomar tu mano al caminar\nni mirarte a los ojos para desearte feliz Navidad.\nPero quise regalarte algo que pudiera acompañarte\nincluso en los días en los que más me hicieras falta.\n\nY es que si algo he aprendido de quererte, es que la distancia puede separar dos lugares,\npero no nos aleja de aquello que sentimos.\n\nOjalá pudiera guardar cada estrella de diciembre\ny encenderlas para ti cuando tengas una noche oscura.\nOjalá pudiera alargar cada abrazo, cada beso\ny quedarme solo un rato más en cada despedida.\n\nPero en lo que llega ese momento de nuestro encuentro,\nme quedo con la ilusión de todo lo que el tiempo nos aguarda,\ny los recuerdos que aún no sabemos que vamos a crear.\n\nSi pudiera pedir algo esta noche,\nsería seguir encontrándote en mis días,\nseguir aprendiendo a quererte\ny tener la oportunidad de elegirte una y otra vez.\n\nGracias por ser parte de mi vida,\npor existir en esa incomparable manera tan tuya\ny por hacer que incluso los días más comunes tengan un brillo especial.\n\nFeliz Navidad mi Corazón.\n\nCon mucho amor guardo un beso, un abrazo y tu regalo de Navidad para cuando nos volvamos a encontrar.\n\nTe amo,\nJuanes 💗",
   link:"", qrImg:"", ayuda:"", final:true}
 ];
 /* ============================================================ */
