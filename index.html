@@ -63,6 +63,8 @@ box-shadow:0 20px 60px rgba(0,0,0,.6);border:3px double var(--oro);animation:sub
 .chispa{position:fixed;z-index:40;pointer-events:none;font-size:1.4rem;animation:vuela 1.4s forwards}
 @keyframes vuela{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  .btn-juego{display:inline-block;margin:0 0 26px;padding:12px 30px;border-radius:40px;background:linear-gradient(135deg,#e3c27a,#f0d599);color:#3a0a16;font:600 1.25rem 'Cormorant Garamond',Georgia,serif;text-decoration:none;box-shadow:0 0 22px rgba(227,194,122,.5);transition:transform .2s}
+.btn-juego:hover{transform:translateY(-3px)}
 </style>
 </head>
 <body>
@@ -83,7 +85,8 @@ box-shadow:0 20px 60px rgba(0,0,0,.6);border:3px double var(--oro);animation:sub
   <p class="script" style="font-size:2rem">Para ti, mi amor</p>
   <h1 class="script">Nuestro calendario de Navidad</h1>
   <p class="sub">Cada día se abre una sorpresa. Sin hacer trampa😉</p>
-  <div id="cuenta"></div>
+<div id="cuenta"></div><br>
+<a class="btn-juego" href="carrera2.html">🏎️ Ir al Gran Premio de Navidad</a>
   <div class="grid" id="grid"></div>
 </main>
 
