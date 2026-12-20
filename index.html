@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Dayanna 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--vino:#3a0a16;--vino2:#5a1226;--oro:#e3c27a;--crema:#fbf3e4;--rosa:#e9a7b4;--tinta:#4a2a2a}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--crema);min-height:100vh;
+background:radial-gradient(ellipse at top,var(--vino2),var(--vino) 70%) fixed;overflow-x:hidden}
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:40px 20px 80px;text-align:center}
+.script{font-family:'Great Vibes',cursive;color:var(--oro)}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:400;line-height:1.1}
+.sub{font-style:italic;font-size:1.25rem;opacity:.85;margin:10px 0 24px}
+#cuenta{display:inline-block;border:1px solid var(--oro);border-radius:40px;padding:10px 26px;font-size:1.15rem;margin-bottom:34px}
+#cuenta b{color:var(--oro);font-size:1.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.casilla{position:relative;aspect-ratio:1/1.05;border:1px solid rgba(227,194,122,.5);border-radius:14px;
+background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));cursor:pointer;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--crema);font:inherit;transition:transform .2s,box-shadow .2s}
+.casilla .num{font-family:'Great Vibes',cursive;font-size:3.6rem;color:var(--oro);line-height:1}
+.casilla .mes{font-size:.95rem;opacity:.8}
+.casilla .ico{font-size:1.5rem}
+.casilla.bloq{cursor:not-allowed;filter:grayscale(.6);opacity:.55}
+.casilla.lista{box-shadow:0 0 22px rgba(227,194,122,.45);animation:pulso 2.4s ease-in-out infinite}
+.casilla.lista:hover{transform:translateY(-4px)}
+.casilla.abierta{border-color:var(--rosa)}
+.casilla.final{grid-column:1/-1;aspect-ratio:auto;padding:26px}
+@keyframes pulso{50%{box-shadow:0 0 34px rgba(227,194,122,.8)}}
+.casilla.tiembla{animation:tiembla .5s}
+@keyframes tiembla{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+/* bienvenida */
+#bienvenida{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at center,var(--vino2),#1d0509);
+display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1s}
+#bienvenida.fuera{opacity:0;pointer-events:none}
+#bienvenida h2{font-size:clamp(3rem,13vw,6rem);font-weight:400}
+#bienvenida p{font-style:italic;font-size:1.3rem;margin:14px 0 30px;max-width:420px}
+.btn{font:inherit;font-size:1.2rem;background:var(--oro);color:var(--vino);border:0;border-radius:40px;padding:12px 34px;cursor:pointer}
+.btn:hover{background:#f0d599}
+#musica{position:fixed;top:14px;right:14px;z-index:10;background:rgba(0,0,0,.35);border:1px solid var(--oro);color:var(--oro);border-radius:30px;padding:6px 14px;font:inherit;cursor:pointer;display:none}
+/* modal */
+#modal{position:fixed;inset:0;z-index:30;background:rgba(20,2,8,.82);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#modal.on{display:flex}
+#regalo{font-size:7rem;animation:tiembla .9s}
+.carta{background:var(--crema);color:var(--tinta);width:100%;max-width:560px;border-radius:10px;padding:34px 30px;margin:auto;text-align:left;
+box-shadow:0 20px 60px rgba(0,0,0,.6);border:3px double var(--oro);animation:sube .8s}
+@keyframes sube{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.carta h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:2.6rem;color:#8a1f3a;text-align:center;line-height:1.1}
+.carta .tipo{text-align:center;font-style:italic;margin:4px 0 18px}
+.carta .texto{white-space:pre-line;font-size:1.3rem;line-height:1.55}
+#c-media{margin:18px 0;text-align:center}#c-media img{max-width:100%;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3)}#c-media iframe{width:100%;height:152px;border:0;border-radius:12px}
+#c-texto2{margin-top:6px}
+.regalo-box{margin-top:24px;padding-top:18px;border-top:1px dashed #b99a5a;text-align:center}
+.regalo-box p{font-style:italic;margin-bottom:10px}
+#qr{display:inline-block;padding:10px;background:#fff;border-radius:8px}
+#qr img{display:block;max-width:180px}
+.enlace{display:block;margin-top:12px;color:#8a1f3a}
+.cerrar{display:block;margin:22px auto 0}
+.chispa{position:fixed;z-index:40;pointer-events:none;font-size:1.4rem;animation:vuela 1.4s forwards}
+@keyframes vuela{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.btn-juego{display:inline-block;margin:0 0 26px;padding:12px 30px;border-radius:40px;background:linear-gradient(135deg,#e3c27a,#f0d599);color:#3a0a16;font:600 1.25rem 'Cormorant Garamond',Georgia,serif;text-decoration:none;box-shadow:0 0 22px rgba(227,194,122,.5);transition:transform .2s}
+.btn-juego:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+
+<canvas id="nieve"></canvas>
+
+<div id="bienvenida">
+  <p class="script" style="font-size:2rem;margin:0">De Juanes para</p>
+  <h2 class="script">Dayanna</h2>
+  <p>Aunque este diciembre estemos lejos, preparé algo para acompañarte cada día hasta Navidad.</p>
+  <button class="btn" id="entrar">Entrar 🎁</button>
+</div>
+
+<button id="musica">🎵 Música</button>
+<audio id="audio" src="musica.mp3" loop></audio>
+
+<main>
+  <p class="script" style="font-size:2rem">Para ti, mi amor</p>
+  <h1 class="script">Nuestro calendario de Navidad</h1>
+  <p class="sub">Cada día se abre una sorpresa. Sin hacer trampa, ¿eh? 😉</p>
+  <div id="cuenta"></div><br>
+  <a class="btn-juego" href="carrera2.html">🏎️ Ir al Gran Premio de Navidad</a>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div id="modal">
+  <div id="regalo">🎁</div>
+  <div class="carta" id="carta" style="display:none">
+    <h3 id="c-titulo"></h3>
+    <p class="tipo" id="c-tipo"></p>
+    <div class="texto" id="c-texto"></div>
+    <div id="c-media"></div>
+    <div class="texto" id="c-texto2"></div>
+    <div class="regalo-box" id="c-regalo">
+      <p id="c-ayuda">Escanea con la cámara de tu celular 📱</p>
+      <div id="qr"></div>
+      <a class="enlace" id="c-link" target="_blank" rel="noopener">Abrir sorpresa</a>
+    </div>
+    <button class="btn cerrar" id="cerrar">Cerrar con amor</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ✏️  AQUÍ EDITAS TODO TU CONTENIDO  ✏️
+   Por cada día:
+   - tipo:   qué regalo es (se muestra debajo del título)
+   - texto:  tu carta (puedes escribir varios párrafos con Enter)
+   - link:   enlace para el QR (Drive, YouTube, Spotify...). Si lo dejas "", no sale QR.
+   - qrImg:  (opcional) nombre de una imagen QR propia, ej: "qr19.png". Si la pones, se usa en vez de link.
+   - ayuda:  frase corta que acompaña el QR
+   ============================================================ */
+const ANIO = 2026;
+const DIAS = [
+ {dia:19, titulo:"Día 1: Nuestros recuerdos", tipo:"Regalo: mis fotos favoritas 📸",
+  texto:"Mi corazón, como primer regalo quiero mostrarte todas mis fotos favoritas, todas aquellas que capturan lo linda que eres, así digas que en muchas no sales así jajajaj.",
+  img:"dia19.jpg",
+  texto2:"Todos estos momentos los atesoro en mi corazón y no tienes idea de lo feliz que me hacen. Espero que te recuerden lo muchooo que te adoro...",
+  link:"", qrImg:"", ayuda:""},
+ {dia:20, titulo:"Día 2: Nuestra canción", tipo:"Regalo: una canción 🎵",
+  texto:"Mi vida, hoy te quiero dedicar algo muy especial. Escúchala y luego lee el resto de la carta.",
+  spotify:"5bQLsyTrUaMQRfr6whwGe5",
+  texto2:"Sabes lo importante que es la música para mí, y a Rauw empecé a escucharlo más por ti. El día que escuché esta canción, solo tú viniste a mi mente. Me recordó todo lo que siento al estar contigo...",
+  link:"", qrImg:"", ayuda:""},
+ {dia:21, titulo:"Día 3: Un vale para tu belleza", tipo:"Vale por un producto de maquillaje 💄",
+  texto:"Amor, sé lo importante y especial que es para ti el maquillarte, de alguna forma siempre logras verte más hermosa de lo que eres. Y recordando el día que pasamos juntos yendo a comprar maquillaje para ti, quiero regalarte el producto que tú escojas, así que cuando volvamos a vernos espero poder acompañarte de nuevo y cumplir con este regalo.",
+  img:"dia21.jpg",
+  link:"", qrImg:"", ayuda:""},
+ {dia:22, titulo:"Día 4: Algo dulce", tipo:"Vale por un postre hecho por mí 🍰",
+  texto:"Mi Dayis, no tienes idea lo mucho que me gusta cocinar para las personas que quiero...\n\nCuando te preparo algo, es solo otra forma de expresar lo mucho que siento por ti y que quiero cuidarte también. Sé que aún no podemos vernos, pero te quiero regalar el postre que tú desees, para endulzar tu día y pasarlo disfrutando juntos.\n\nTe adoro y te extraño corazón...",
+  img:"dia22.jpg",
+  link:"", qrImg:"", ayuda:""},
+ {dia:23, titulo:"Día 5: Una tarde de películas", tipo:"Vale por una película juntos 🎬",
+  texto:"Mi linda, justo en estos días quiero pasar tanto tiempo contigo.\n\nAunque la distancia nos separa, solo quiero que sepas que muchas veces las cosas pequeñas que hacemos juntos me llenan el corazón.\n\nY recuerdo aún cómo quisiste ver las películas de Spider-man conmigo; por lo especial que fue, quiero hacer lo mismo por ti, ver lo que tú quieras en compañía. No sabes lo mucho que deseo volver a abrazarte y estar contigo.\n\nTe adora, Juanes.",
+  img:"dia23.jpg",
+  link:"", qrImg:"", ayuda:""},
+ {dia:24, titulo:"Día 6: Nuestras estrellas", tipo:"Regalo: nuestro mapa estelar ✨",
+  texto:"Amor, hoy quiero recordar la noche en la que me dijiste que sí, en la que comenzó esta linda parte de nuestra historia.\n\nEstaba tan emocionado, desde el momento en que conocí tu corazón verdaderamente, me enamoré de él.\n\nY ha sido la experiencia más bonita que he tenido, el compartir mi vida contigo es una de las mejores decisiones que pude haber tomado.\n\nAunque este día también nos llovió y casi se mojan los regalos jajajaja sobre nosotros, estas estrellas atestiguaban el comienzo de esta etapa tan bella.",
+  img:"dia24.jpg",
+  link:"", qrImg:"", ayuda:""},
+ {dia:25, titulo:"Feliz Navidad, mi amor", tipo:"La carta especial 💌",
+  texto:"Llegamos al último día corazón,\nSiete intentos de abrazarte a la distancia\nSiete maneras de las infinitas que hay de recordarte\nque incluso cuando no puedo estar a tu lado,\nsiempre encuentro una forma de acercarme a ti.\n\nEsta Navidad, mi presencia no te puedo regalar,\nni tomar tu mano al caminar\nni mirarte a los ojos para desearte feliz Navidad.\nPero quise regalarte algo que pudiera acompañarte\nincluso en los días en los que más me hicieras falta.\n\nY es que si algo he aprendido de quererte, es que la distancia puede separar dos lugares,\npero no nos aleja de aquello que sentimos.\n\nOjalá pudiera guardar cada estrella de diciembre\ny encenderlas para ti cuando tengas una noche oscura.\nOjalá pudiera alargar cada abrazo, cada beso\ny quedarme solo un rato más en cada despedida.\n\nPero en lo que llega ese momento de nuestro encuentro,\nme quedo con la ilusión de todo lo que el tiempo nos aguarda,\ny los recuerdos que aún no sabemos que vamos a crear.\n\nSi pudiera pedir algo esta noche,\nsería seguir encontrándote en mis días,\nseguir aprendiendo a quererte\ny tener la oportunidad de elegirte una y otra vez.\n\nGracias por ser parte de mi vida,\npor existir en esa incomparable manera tan tuya\ny por hacer que incluso los días más comunes tengan un brillo especial.\n\nFeliz Navidad mi Corazón.\n\nCon mucho amor guardo un beso, un abrazo y tu regalo de Navidad para cuando nos volvamos a encontrar.\n\nTe amo,\nJuanes 💗",
+  link:"", qrImg:"", ayuda:"", final:true}
+];
+/* ============================================================ */
+
+// Truco para probar: abre la web con  ?fecha=2026-12-22
+const p = new URLSearchParams(location.search).get('fecha');
+function ahora(){
+  if(p){const [y,m,d]=p.split('-').map(Number);return new Date(y,m-1,d,12,0,0);}
+  return new Date();
+}
+const abre = d => new Date(ANIO,11,d.dia,0,0,0);
+const abierto = new Set();
+
+const grid = document.getElementById('grid');
+function pintar(){
+  const n = ahora();
+  grid.innerHTML = '';
+  DIAS.forEach((d,i)=>{
+    const lista = n >= abre(d);
+    const b = document.createElement('button');
+    b.className = 'casilla ' + (lista ? (abierto.has(i)?'abierta':'lista') : 'bloq') + (d.final?' final':'');
+    b.innerHTML = `<span class="ico">${lista ? (abierto.has(i)?'💌':'🎁') : '🔒'}</span>
+      <span class="num">${d.dia}</span><span class="mes">diciembre</span>
+      ${lista ? '' : '<span class="mes">Aún no, paciencia 💕</span>'}`;
+    b.onclick = () => lista ? abrir(i,b) : sacudir(b);
+    grid.appendChild(b);
+  });
+  cuenta(n);
+}
+function sacudir(b){b.classList.remove('tiembla');void b.offsetWidth;b.classList.add('tiembla')}
+
+function cuenta(n){
+  const el = document.getElementById('cuenta');
+  const meta = new Date(ANIO,11,25,0,0,0) - n;
+  if(meta<=0){el.innerHTML = '🎄 <b>¡Feliz Navidad, Dayanna!</b> 🎄';return}
+  const d = Math.floor(meta/864e5), h = Math.floor(meta%864e5/36e5), m = Math.floor(meta%36e5/6e4);
+  el.innerHTML = `Faltan <b>${d}</b> días, <b>${h}</b> h y <b>${m}</b> min para Navidad`;
+}
+setInterval(pintar, 60000); // se desbloquea sola mientras la web está abierta
+
+function abrir(i,b){
+  const d = DIAS[i];
+  const modal = document.getElementById('modal'), carta = document.getElementById('carta'), caja = document.getElementById('regalo');
+  carta.style.display='none'; caja.style.display='block';
+  caja.style.animation='none'; void caja.offsetWidth; caja.style.animation='';
+  modal.classList.add('on');
+  chispas(modal);
+  setTimeout(()=>{
+    caja.style.display='none';
+    document.getElementById('c-titulo').textContent = d.titulo;
+    document.getElementById('c-tipo').textContent = d.tipo;
+    document.getElementById('c-texto').textContent = d.texto;
+    document.getElementById('c-texto2').textContent = d.texto2 || '';
+    const md = document.getElementById('c-media'); md.innerHTML = '';
+    if(d.img){ md.innerHTML = `<a href="${d.img}" target="_blank"><img src="${d.img}" alt="${d.titulo}"></a><p style="font-size:.95rem;opacity:.7">Toca la imagen para verla en grande</p>`; }
+    if(d.spotify){ md.innerHTML = `<iframe src="https://open.spotify.com/embed/track/${d.spotify}" allow="encrypted-media" loading="lazy"></iframe><a class="enlace" target="_blank" rel="noopener" href="https://open.spotify.com/track/${d.spotify}">Abrir en Spotify</a>`; }
+    const rb = document.getElementById('c-regalo'), qr = document.getElementById('qr'), lk = document.getElementById('c-link');
+    qr.innerHTML = '';
+    document.getElementById('c-ayuda').textContent = d.ayuda || 'Escanea con tu celular 📱';
+    if(d.qrImg){
+      const im = new Image(); im.src = d.qrImg; qr.appendChild(im);
+      rb.style.display = 'block'; lk.style.display = 'none';
+    } else if(d.link){
+      new QRCode(qr,{text:d.link,width:170,height:170});
+      lk.href = d.link; lk.style.display='block'; rb.style.display='block';
+    } else rb.style.display='none';
+    carta.style.display='block';
+    abierto.add(i); pintar();
+  },1000);
+}
+document.getElementById('cerrar').onclick = ()=>document.getElementById('modal').classList.remove('on');
+
+function chispas(){
+  const e=['✨','❄️','💖','⭐'];
+  for(let k=0;k<22;k++){
+    const s=document.createElement('span'); s.className='chispa';
+    s.textContent=e[k%4]; s.style.left='50%'; s.style.top='50%';
+    s.style.setProperty('--x',(Math.random()*600-300)+'px'); s.style.setProperty('--y',(Math.random()*600-300)+'px');
+    document.body.appendChild(s); setTimeout(()=>s.remove(),1500);
+  }
+}
+
+// Bienvenida + música
+const audio = document.getElementById('audio'), bm = document.getElementById('musica');
+document.getElementById('entrar').onclick = ()=>{
+  document.getElementById('bienvenida').classList.add('fuera');
+  fetch('musica.mp3',{method:'HEAD'}).then(r=>{if(r.ok)bm.style.display='block'}).catch(()=>{});
+};
+bm.onclick = ()=>{ if(audio.paused){audio.play();bm.textContent='⏸ Pausar música'}else{audio.pause();bm.textContent='🎵 Música'} };
+
+// Nieve
+const cv = document.getElementById('nieve'), cx = cv.getContext('2d');
+let W,H,cop=[];
+function ajusta(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+ajusta(); addEventListener('resize',ajusta);
+for(let i=0;i<90;i++)cop.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.6+.8,v:Math.random()*.8+.3,o:Math.random()*Math.PI*2});
+(function nevar(){
+  cx.clearRect(0,0,W,H); cx.fillStyle='rgba(255,255,255,.85)';
+  cop.forEach(c=>{c.y+=c.v;c.o+=.01;c.x+=Math.sin(c.o)*.4;
+    if(c.y>H){c.y=-5;c.x=Math.random()*W}
+    cx.beginPath();cx.arc(c.x,c.y,c.r,0,7);cx.fill()});
+  requestAnimationFrame(nevar);
+})();
+
+pintar();
+</script>
+</body>
+</html>
